@@ -1,0 +1,128 @@
+package com.cognicx.ivx.model;
+
+import java.io.Serializable;
+import java.math.BigInteger;
+import java.util.Date;
+import jakarta.persistence.*;
+
+import org.hibernate.annotations.Generated;
+import org.hibernate.annotations.GenerationTime;
+
+@Entity
+@Table(name = "user_roles_map", schema = "user_rule")
+@NamedQuery(name = "UserRoleMap.findAll", query = "SELECT ui FROM UserRoleMap ui")
+public class UserRoleMap implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "AUTOGEN_USER_ROLES_MAP_ID")
+	private BigInteger autogenUserDomainMapId;
+
+	@Column(name = "AUTOGEN_USERS_DETAILS_ID")
+	private BigInteger autogenUsersDetailsId;
+
+	@Column(name = "AUTOGEN_USERS_ID")
+	private BigInteger autogenUsersId;
+
+	@Column(name = "AUTOGEN_ROLES_ID")
+	private BigInteger roleId;
+
+	@Column(name = "ROLES_NAME")
+	private String roleName;
+
+	@Generated(GenerationTime.INSERT)
+	@Temporal(TemporalType.TIMESTAMP)
+	@Column(name = "REC_ADD_DT")
+	private Date recAddDt;
+
+	@Generated(GenerationTime.ALWAYS)
+	@Temporal(TemporalType.TIMESTAMP)
+	@Column(name = "REC_UPDATE_DT")
+	private Date recUpdateDt;
+
+	@Column(name = "CREATED_BY")
+	private String createdBy;
+
+	@Column(name = "UPDATED_BY")
+	private String updatedBy;
+
+	public UserRoleMap() {
+
+	}
+
+	public BigInteger getAutogenUserDomainMapId() {
+		return autogenUserDomainMapId;
+	}
+
+	public void setAutogenUserDomainMapId(BigInteger autogenUserDomainMapId) {
+		this.autogenUserDomainMapId = autogenUserDomainMapId;
+	}
+
+	public BigInteger getAutogenUsersDetailsId() {
+		return autogenUsersDetailsId;
+	}
+
+	public void setAutogenUsersDetailsId(BigInteger autogenUsersDetailsId) {
+		this.autogenUsersDetailsId = autogenUsersDetailsId;
+	}
+
+	public BigInteger getAutogenUsersId() {
+		return autogenUsersId;
+	}
+
+	public void setAutogenUsersId(BigInteger autogenUsersId) {
+		this.autogenUsersId = autogenUsersId;
+	}
+
+	public Date getRecAddDt() {
+		return recAddDt;
+	}
+
+	public void setRecAddDt(Date recAddDt) {
+		this.recAddDt = recAddDt;
+	}
+
+	public Date getRecUpdateDt() {
+		return recUpdateDt;
+	}
+
+	public void setRecUpdateDt(Date recUpdateDt) {
+		this.recUpdateDt = recUpdateDt;
+	}
+
+	public String getCreatedBy() {
+		return createdBy;
+	}
+
+	public void setCreatedBy(String createdBy) {
+		this.createdBy = createdBy;
+	}
+
+	public BigInteger getRoleId() {
+		return roleId;
+	}
+
+	public void setRoleId(BigInteger roleId) {
+		this.roleId = roleId;
+	}
+
+	public String getRoleName() {
+		return roleName;
+	}
+
+	public void setRoleName(String roleName) {
+		this.roleName = roleName;
+	}
+
+	public String getUpdatedBy() {
+		return updatedBy;
+	}
+
+	public void setUpdatedBy(String updatedBy) {
+		this.updatedBy = updatedBy;
+	}
+
+}
+
